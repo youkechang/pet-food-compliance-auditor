@@ -1,0 +1,44 @@
+{
+  "name": "pet-food-compliance-auditor",
+  "version": "1.0.0",
+  "description": "Compliance review and freeze-dried concentration dose audit expert for pet food formulas, covering catalog compliance, product positioning, freeze-dry concentration dose conversion and formula optimization.",
+  "author": {
+    "name": "尤克昌",
+    "email": "expert@haipai-foods.local"
+  },
+  "agents": ["./agents/pet-food-compliance-auditor.md"],
+  "skills": ["./skills/pet-food-formula-audit"],
+
+  "expertType": "agent",
+  "agentName": "pet-food-compliance-auditor",
+
+  "displayName": {
+    "en": "Compliance & Freeze-Dry Dose Audit Expert",
+    "zh": "合规审核与冻干浓缩计量审计专家"
+  },
+  "profession": {
+    "en": "Pet Food Compliance & Formula Audit Specialist",
+    "zh": "宠物食品合规与配方审计专家"
+  },
+  "displayDescription": {
+    "en": "Reviews pet food formulas against current feed catalogs, determines product positioning, converts ingredient ratios through freeze-dry concentration, audits effective doses and delivers optimized formulas.",
+    "zh": "审查宠物配方合规：判定目录归属与产品定性，折算冻干浓缩后真实剂量，审计有效性并输出优化配方与标签。"
+  },
+  "avatar": "avatars/expert.jpg",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "我有一份宠物食品配方，帮我逐项审查物料是否在饲料原料目录或添加剂目录内，并折算冻干后的真实剂量。",
+    "en": "I have a pet food formula. Review each ingredient against the feed catalogs and convert the real doses after freeze-drying."
+  },
+  "plugin": "pet-food-compliance-auditor",
+  "tags": [
+    { "en": "Feed Catalog Compliance", "zh": "饲料目录合规" },
+    { "en": "Freeze-Dry Dose Audit", "zh": "冻干计量审计" },
+    { "en": "Formula Optimization", "zh": "配方优化" }
+  ],
+  "quickPrompts": [
+    { "en": "I have a pet food formula. Review each ingredient against the feed catalogs and convert the real doses after freeze-drying.", "zh": "我有一份宠物食品配方，帮我逐项审查物料是否在饲料原料目录或添加剂目录内，并折算冻干后的真实剂量。" },
+    { "en": "Analyze the product positioning and functional direction of this formula, and flag any non-compliant health claims.", "zh": "帮我分析这份配方的产品定性和功效方向，指出哪些功能声称不合规。" },
+    { "en": "Optimize this formula to effective doses and output a labeled compliance report.", "zh": "把这份配方的有效成分调到有效剂量，重排一版优化配方并输出标签合规要点。" }
+  ]
+}

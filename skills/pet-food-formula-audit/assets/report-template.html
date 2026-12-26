@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宠物配方审查报告</title>
+<style>
+  :root{
+    --ink:#12211f; --teal:#0F3D3A; --teal2:#1B5A54; --orange:#E07A1F;
+    --paper:#F7F5F0; --card:#FFFFFF; --line:#DCE3DF; --muted:#5B6B67;
+    --red:#C0392B; --redbg:#FBECEA; --amber:#B9770E; --amberbg:#FCF3E2;
+    --green:#1E7A55; --greenbg:#E8F5EF; --blue:#1F5C8B;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    font-size:14px;line-height:1.7;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px;}
+  header{background:linear-gradient(135deg,#0F3D3A,#1B5A54 60%,#23685F);
+    color:#fff;padding:46px 22px 40px;position:relative;overflow:hidden;}
+  header:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    border-radius:50%;background:rgba(224,122,31,.18);}
+  .hd{max-width:1080px;margin:0 auto;position:relative;z-index:1;}
+  .kicker{color:#F0B27A;font-size:12px;letter-spacing:3px;font-weight:700;}
+  h1{margin:10px 0 8px;font-size:29px;line-height:1.35;letter-spacing:.5px;}
+  .sub{color:#CFE0DC;font-size:14px;}
+  .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;}
+  .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    padding:5px 12px;border-radius:20px;font-size:12px;}
+  h2{font-size:20px;color:var(--teal);margin:44px 0 6px;padding-left:13px;
+    border-left:5px solid var(--orange);line-height:1.3;}
+  h2 small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px;}
+  h3{font-size:15px;color:var(--teal2);margin:26px 0 10px;}
+  p{margin:8px 0;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin:16px 0;box-shadow:0 2px 10px rgba(15,61,58,.04);}
+  .lead{background:linear-gradient(180deg,#FFF9F2,#FFFFFF);border-left:4px solid var(--orange);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0;}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+    border-top:4px solid var(--orange);}
+  .kpi .n{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;}
+  .kpi .v{font-size:23px;color:var(--teal);font-weight:800;margin:6px 0 2px;}
+  .kpi .d{font-size:12px;color:var(--muted);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px;background:#fff;}
+  th{background:var(--teal);color:#fff;padding:10px 9px;text-align:left;font-weight:600;
+    border:1px solid var(--teal);white-space:nowrap;}
+  td{padding:9px;border:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:#FAFBFA;}
+  .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;}
+  .t-ok{background:var(--greenbg);color:var(--green);}
+  .t-warn{background:var(--amberbg);color:var(--amber);}
+  .t-bad{background:var(--redbg);color:var(--red);}
+  .t-info{background:#E8F0F7;color:var(--blue);}
+  .note{background:#F2F7F5;border:1px dashed #A9C4BC;border-radius:8px;padding:12px 16px;
+    font-size:12.5px;color:var(--teal2);margin:12px 0;}
+  .warnbox{background:var(--redbg);border:1px solid #E7B4AE;border-left:4px solid var(--red);
+    border-radius:8px;padding:14px 18px;margin:14px 0;}
+  .warnbox b{color:var(--red);}
+  .okbox{background:var(--greenbg);border:1px solid #B3D8C8;border-left:4px solid var(--green);
+    border-radius:8px;padding:14px 18px;margin:14px 0;}
+  .step{display:flex;gap:12px;margin:12px 0;align-items:flex-start;}
+  .step .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+  ul{margin:8px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  .small{font-size:12px;color:var(--muted);}
+  .center{text-align:center;}
+  .foot{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:760px){.split{grid-template-columns:1fr;}}
+  @media print{header{background:#0F3D3A !important;-webkit-print-color-adjust:exact;}
+    body{background:#fff;} .card{box-shadow:none;break-inside:avoid;} table{font-size:11px;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="kicker">配方审查 · 合规 × 有效性 × 冻干浓缩</div>
+    <h1>【配方名称】审查报告</h1>
+    <div class="sub">【一行说明：产品定位 + 审查范围】</div>
+    <div class="meta">
+      <span>依据：农业农村部公告第20号</span>
+      <span>原料目录：第1028号公告现行版</span>
+      <span>添加剂目录：更新至第1083号公告</span>
+      <span>日期：YYYY-MM-DD</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 执行摘要 -->
+  <div class="card lead">
+    <h3 style="margin-top:0">执行摘要 — 三句话结论</h3>
+    <div class="grid">
+      <div class="kpi"><div class="n">物料合规性</div><div class="v">【结论】</div><div class="d">【说明】</div></div>
+      <div class="kpi"><div class="n">产品定性</div><div class="v">【结论】</div><div class="d">【说明】</div></div>
+      <div class="kpi"><div class="n">功能有效性</div><div class="v">【结论】</div><div class="d">【说明】</div></div>
+    </div>
+    <p><b>核心判断：</b>【定性 + 剂量两层结论】。</p>
+    <!-- 若有结论修正确认，保留下方更正框 -->
+    <div class="warnbox" style="margin-top:14px">
+      <b>⚠ 重要更正：</b>【初版错在哪 + 修正后结论】
+    </div>
+  </div>
+
+  <!-- 一、定性 -->
+  <h2>一、法规定性判断<small>定性错了后面全错</small></h2>
+  <div class="warnbox"><b>⚠ 关键冲突：</b>【说明】</div>
+  <h3>三条可选的合规路径</h3>
+  <table>
+    <tr><th>定性路径</th><th>法定通用名称</th><th>对本配方的适配性</th><th>代价 / 限制</th></tr>
+    <tr><td>A. 其他宠物饲料（推荐）</td><td>宠物零食 + 犬/猫 + 生命阶段</td><td>【适配性】</td><td>【代价】</td></tr>
+    <tr><td>B. 宠物配合饲料</td><td>全价/处方</td><td>【适配性】</td><td>【代价】</td></tr>
+    <tr><td>C. 添加剂预混合饲料</td><td>宠物营养补充剂</td><td>【适配性】</td><td>【代价】</td></tr>
+  </table>
+  <div class="note"><b>建议：</b>【建议】</div>
+
+  <!-- 二、逐项合规 -->
+  <h2>二、逐项物料法规判定<small>基于第1028号公告现行原料目录 + 添加剂目录更新至第1083号公告</small></h2>
+  <table>
+    <tr><th>#</th><th>物料</th><th>归属</th><th>目录依据 / 规范名称</th><th>判定</th><th>要点</th></tr>
+    <!-- 逐项填充 -->
+  </table>
+
+  <!-- 三、冻干浓缩与剂量审计 -->
+  <h2>三、冻干浓缩效应与有效剂量审计<small>先把投料比换算成成品比，再算动物真正吃进去多少</small></h2>
+  <div class="warnbox"><b>算法说明：</b>成品% = 投料% × 干物质留存率 ÷ 成品得率。肉类留存 23–29%，粉料 95–99%。</div>
+  <div class="card">
+    <p><b>正确算法（三步）：</b>① 投料比→干物质；② 求成品得率；③ 成品% ÷ 日喂量折算摄入量。</p>
+    <p class="small">⚠ 成品得率随物料含水率与设备而异，投产前应以实测值复核。</p>
+  </div>
+  <h3>3.1 【配方A】原配方（基准动物，日喂成品 X g）</h3>
+  <div class="note">成品得率约 XX%（浓缩 X.X×）。</div>
+  <table>
+    <tr><th>功能成分</th><th>投料%</th><th>成品%</th><th>日摄入</th><th>文献有效剂量</th><th>实测/kg</th><th>判定</th></tr>
+    <!-- 逐项填充 -->
+  </table>
+  <div class="warnbox"><b>审计总结：</b>【总结】</div>
+
+  <!-- 四、优化配方 -->
+  <h2>四、优化配方（修正版）<small>百分比均为投料比（湿基）；成品%与剂量已按冻干浓缩重算</small></h2>
+  <div class="card"><p><b>设计原则：</b>【原则】</p></div>
+  <h3>4.1 【配方A】优化配方（投料总量 100%）</h3>
+  <table>
+    <tr><th>物料（标签规范名）</th><th>投料%</th><th>成品%</th><th>栏目</th><th>调整理由 / 成品剂量</th></tr>
+    <!-- 逐项填充 -->
+    <tr style="background:#EDF3F1"><td colspan="2"><b>合计</b></td><td colspan="3"><b>投料 100.00%（成品得率约 XX%）</b></td></tr>
+  </table>
+  <div class="okbox"><b>关键改动：</b>【改动】</div>
+  <h3>4.2 使用说明（按体重给量，克数为冻干成品）</h3>
+  <table>
+    <tr><th>动物</th><th>体重</th><th>建议日喂成品</th><th>对应剂量</th><th>说明</th></tr>
+    <!-- 逐项填充 -->
+  </table>
+
+  <!-- 五、标签 -->
+  <h2>五、标签合规要点<small>依据《宠物饲料标签规定》</small></h2>
+  <div class="card">
+    <div class="step"><div class="num">1</div><div><b>两段式标示：</b>原料组成 / 添加剂组成分开，严禁混写。</div></div>
+    <div class="step"><div class="num">2</div><div><b>名称规范：</b>按目录规范名改写。</div></div>
+    <div class="step"><div class="num">3</div><div><b>通用名称：</b>【按定性路径】</div></div>
+    <div class="step"><div class="num">4</div><div><b>功能声称红线：</b>【红线】</div></div>
+    <div class="step"><div class="num">5</div><div><b>过敏原与提示：</b>【提示】</div></div>
+    <div class="step"><div class="num">6</div><div><b>资质索取：</b>【资质】</div></div>
+  </div>
+
+  <!-- 六、待办 -->
+  <h2>六、待办与验证清单</h2>
+  <table>
+    <tr><th>#</th><th>事项</th><th>优先级</th><th>说明</th></tr>
+    <tr><td>1</td><td><b>实测冻干成品得率</b></td><td><span class="tag t-bad">最高</span></td><td>用实际设备物料测 3 批，成品%与剂量全部按实测值重算</td></tr>
+    <tr><td>2</td><td>确定产品定性路径</td><td><span class="tag t-bad">最高</span></td><td>决定通用名称、生产许可、标签</td></tr>
+    <tr><td>3</td><td>确认关键原料规格</td><td><span class="tag t-bad">最高</span></td><td>虾青素纯品/预混、绿唇贻贝全粉/浓缩、蔓越莓PAC、肉料含水率</td></tr>
+    <!-- 按需补充 -->
+  </table>
+
+  <div class="foot">
+    法规依据：《宠物饲料管理办法》《宠物饲料标签规定》（公告第20号）｜《饲料原料目录》（第1028号现行版）｜
+    《饲料添加剂品种目录》（更新至第1083号）｜《饲料添加剂安全使用规范》（第2625号）。<br>
+    <b>冻干浓缩算法：</b>成品% = 投料% × 干物质留存率 ÷ 成品得率；日喂量以冻干成品克数计。<br>
+    本报告为配方技术审查建议，最终产品定性与标签请以属地饲料管理部门要求及正式注册为准。
+  </div>
+
+</div>
+</body>
+</html>
